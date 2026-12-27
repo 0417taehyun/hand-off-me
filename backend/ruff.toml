@@ -1,0 +1,15 @@
+# Python side of the dev-flow kit rules (scripts/check-kit-rules.mjs). Changing this file needs a person's approval.
+target-version = "py314"
+line-length = 100
+src = ["src"]
+
+[lint]
+preview = true
+explicit-preview-rules = true # only the preview rules named below (PLR1702)
+select = ["E", "W", "F", "I", "N", "B", "UP", "SIM", "C90", "RET", "PLR1702", "PLR5501"]
+
+[lint.mccabe]
+max-complexity = 10   # kit: complexity 10
+
+[lint.pylint]
+max-nested-blocks = 2 # kit: no-nested-control (one level of nesting at most)

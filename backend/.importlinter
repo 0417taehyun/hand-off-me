@@ -1,0 +1,27 @@
+[importlinter]
+root_packages =
+    domain
+    application
+    adapters
+    entrypoints
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Each layer imports only the layers inside it
+type = layers
+layers =
+    entrypoints
+    adapters
+    application
+    domain
+
+[importlinter:contract:pure-core]
+name = domain and application know no framework
+type = forbidden
+source_modules =
+    domain
+    application
+forbidden_modules =
+    fastapi
+    pydantic
+    starlette

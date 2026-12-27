@@ -1,0 +1,17 @@
+[project]
+name = "hand-off-me"
+version = "0.0.0"
+requires-python = ">=3.14,<3.15"
+dependencies = ["fastapi"]
+
+[dependency-groups]
+dev = ["ruff", "pyright", "import-linter", "pytest", "httpx2"]
+
+# Not installed as a package: tools find the code through src/ (PYTHONPATH=src, pythonpath, extraPaths).
+# shortcut: an editable install breaks on macOS because uv marks .venv hidden and Python 3.14 skips hidden .pth files.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
