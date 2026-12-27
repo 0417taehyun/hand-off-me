@@ -11,18 +11,20 @@ Read [SPEC.md](SPEC.md) for what phase 1 builds and [GLOSSARY.md](GLOSSARY.md) f
 
 ## Commands
 
-Run from the repository root.
+Run from the repository root. Each side has one script; CI and the agent stop hook run the same files.
 
-| Command                | Checks                                                   |
-| ---------------------- | -------------------------------------------------------- |
-| `npm run typecheck`    | `tsc`, then pyright (strict)                             |
-| `npm run architecture` | dependency-cruiser, then import-linter (layer direction) |
-| `npm run lint`         | ESLint, then ruff                                        |
-| `npm run format:check` | Prettier, then ruff format                               |
-| `npm test`             | vitest, then pytest                                      |
-| `npm run api:types`    | regenerates TypeScript types from the backend's OpenAPI  |
+| Command                   | Runs                                                                              |
+| ------------------------- | --------------------------------------------------------------------------------- |
+| `npm run check:backend`   | `scripts/check-backend.sh`: ruff format and check, pyright, import-linter, pytest |
+| `npm run check:frontend`  | `scripts/check-frontend.sh`: ESLint, tsc, dependency-cruiser, vitest              |
+| `npm run check:api-types` | regenerates the API types and fails if `frontend/src/api` changed                 |
+| `npm run format:check`    | Prettier on the whole repository                                                  |
+| `npm run check`           | backend, frontend and formatting                                                  |
+| `npm run api:types`       | regenerates TypeScript types from the backend's OpenAPI                           |
 
 Run `npm run api:types` after changing any API model and commit the result.
+
+CI runs a workflow only when its side changed: `Backend` (backend/), `Frontend` (frontend/ and the root TypeScript config), `API types` (either side of the generated types). `Repository` (secrets, formatting) and `Rules guard` run on every change.
 
 ## How work is done
 
@@ -36,6 +38,13 @@ Run `npm run api:types` after changing any API model and commit the result.
 - Each stacked PR targets the branch below it and says its position and what the next PR covers. Merge from the bottom; rebase the next branch on `main` after each merge.
 - **Keep the PR body short**: the template's three lines of header, context, evidence, merge conditions. Evidence is a number for every quantitative criterion (target → result, how measured) and screenshots for any UI or email change (take them with the `chrome-devtools` browser; attach them to the Linear ticket if you cannot upload to the PR).
 - **No change list in the body. Right after opening the PR, leave inline review comments** (`gh api repos/{owner}/{repo}/pulls/{n}/comments`) on the few lines a reviewer must notice: a one-way choice, a rule that is not obvious from the code, a known risk or shortcut. One or two sentences each; skip lines that explain themselves.
+
+  ```sh
+  gh api repos/0417taehyun/hand-off-me/pulls/<n>/comments \
+    -f commit_id="$(git rev-parse HEAD)" -f path=<file> -F line=<line> -f side=RIGHT \
+    -f body='<why a reviewer should look here>'
+  ```
+
 - **One-way tickets** add an ADR in `docs/decisions/` (context, decision, options not taken and why, consequences; one page). **Two-way tickets** stay behind a feature flag or an interface.
 - Feature flags (`SUBSCRIBE_OPEN`, `SENDING_ENABLED`) default to off. Only WEEK-45 turns them on.
 - A ticket's qualitative criteria need a person: list them in the PR for review instead of marking them done.
