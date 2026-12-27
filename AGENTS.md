@@ -43,6 +43,7 @@ Run `npm run api:types` after changing any API model and commit the result.
 ## Rules the checks enforce
 
 - Editing a file runs its formatter and linter; finishing a session runs types, boundaries and tests. Fix what they report. Do not loosen a rule, skip a test, or add `noqa`, `type: ignore`, `eslint-disable` to pass: the rules guard in CI fails and a person must approve.
+- Pushing to `main` is blocked by `.githooks/pre-push` for every tool. Never use `--no-verify`; only a person may.
 - Commits run gitleaks. Never commit `.env` or any secret; add new variable names to `.env.example` with empty values.
 - `domain` and `application` import no framework. Ports live in `application`; adapters implement them.
 

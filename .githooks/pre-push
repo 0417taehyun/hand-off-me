@@ -1,0 +1,10 @@
+#!/bin/bash
+# Changes reach main through pull requests only. This runs for every tool that uses git push in this clone.
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Pushing to main is blocked: push a branch and open a pull request." >&2
+    echo "A person who means it can run: git push --no-verify" >&2
+    exit 1
+  fi
+done
+exit 0
