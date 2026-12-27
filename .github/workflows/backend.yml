@@ -1,0 +1,25 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - backend/**
+      - scripts/check-backend.sh
+      - .github/workflows/backend.yml
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2 # no floating major tag since v8
+      - run: uv sync --locked
+        working-directory: backend
+      - run: bash scripts/check-backend.sh

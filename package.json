@@ -6,11 +6,11 @@
     "node": ">=26"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit && uv run --directory backend pyright",
-    "architecture": "depcruise frontend/src && PYTHONPATH=src uv run --directory backend lint-imports",
-    "lint": "eslint . && uv run --directory backend ruff check",
-    "format:check": "prettier --check . && uv run --directory backend ruff format --check",
-    "test": "vitest run --passWithNoTests && uv run --directory backend pytest -q",
+    "check": "npm run --silent check:backend && npm run --silent check:frontend && npm run --silent format:check",
+    "check:backend": "bash scripts/check-backend.sh",
+    "check:frontend": "bash scripts/check-frontend.sh",
+    "check:api-types": "bash scripts/check-api-types.sh",
+    "format:check": "prettier --check .",
     "api:types": "PYTHONPATH=src uv run --directory backend python -m entrypoints.openapi > frontend/src/api/openapi.json && openapi-typescript frontend/src/api/openapi.json -o frontend/src/api/schema.d.ts && prettier --write --log-level warn frontend/src/api"
   },
   "devDependencies": {

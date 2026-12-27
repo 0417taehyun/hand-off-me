@@ -19,17 +19,13 @@ changed=$(sort -u "$edits" | while read -r file; do [ -f "$file" ] && printf '%s
   rm -f "$edits"
   exit 0
 }
-code=$(printf '%s\n' "$changed" | grep -E '\.(ts|tsx|js|mjs|cjs)$')
 failures=""
 run() {
   output=$("$@" 2>&1) || failures+=$'\n'"## $*"$'\n'"$(printf '%s' "$output" | tail -40)"
 }
-run npm run --if-present typecheck
-run npm run --if-present architecture
-[ -n "$code" ] && run npx --no-install eslint --no-warn-ignored $code
-python=$(printf '%s\n' "$changed" | grep -E '\.py$')
-[ -n "$python" ] && run uv run --directory backend ruff check $python
-run npm test --if-present
+# Check only the side that changed. Anything outside backend/ counts as frontend or shared config.
+printf '%s\n' "$changed" | grep -q "^$root/backend/" && run npm run --silent check:backend
+printf '%s\n' "$changed" | grep -qv "^$root/backend/" && run npm run --silent check:frontend
 [ -z "$failures" ] && {
   rm -f "$edits"
   exit 0

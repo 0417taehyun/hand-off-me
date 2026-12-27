@@ -2,6 +2,7 @@ name: Rules guard
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
