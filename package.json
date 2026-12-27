@@ -1,0 +1,31 @@
+{
+  "name": "hand-off-me",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && uv run --directory backend pyright",
+    "architecture": "depcruise frontend/src && PYTHONPATH=src uv run --directory backend lint-imports",
+    "lint": "eslint . && uv run --directory backend ruff check",
+    "format:check": "prettier --check . && uv run --directory backend ruff format --check",
+    "test": "vitest run --passWithNoTests && uv run --directory backend pytest -q",
+    "api:types": "PYTHONPATH=src uv run --directory backend python -m entrypoints.openapi > frontend/src/api/openapi.json && openapi-typescript frontend/src/api/openapi.json -o frontend/src/api/schema.d.ts && prettier --write --log-level warn frontend/src/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "dependency-cruiser": "18.9.1",
+    "eslint": "10.17.0",
+    "openapi-typescript": "7.13.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
+  }
+}
