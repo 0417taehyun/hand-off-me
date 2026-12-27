@@ -26,9 +26,15 @@ Run `npm run api:types` after changing any API model and commit the result.
 
 ## How work is done
 
-- **One Linear ticket = one branch = one pull request.** Name the branch after the ticket (`WEEK-29-architecture-skeleton`) and put the ticket id in the PR title. Do not push to `main`.
+- **One Linear ticket = one branch, or one stack of branches.** Name branches after the ticket (`WEEK-38-short-links`, `WEEK-38-short-links-2`) and put the ticket id in the PR title. Do not push to `main`. Fill in [the PR template](.github/pull_request_template.md), in English.
 - Read the ticket first: its context, work, examples, success criteria, door and order. If it conflicts with SPEC.md, stop and ask.
-- Write a failing test first, see it fail, then make the smallest change that passes. Test behaviour through use cases and HTTP, not private functions.
+- **Work in this order**: interface, failing test, implementation, passing test. Test behaviour through use cases and HTTP, not private functions.
+- **Split a ticket into a stack when one PR would be hard to review** (roughly over 400 changed lines, or more than one feature or API). Cut along a feature or a small API, then stack in this order, each PR green on its own:
+  1. **Interface**: ports, types, API shape, and tests of that shape.
+  2. **Implementation**: the code with its unit tests, committed test first.
+  3. **Tests and evidence**: integration and end-to-end tests, benchmarks, screenshots that prove the ticket's success criteria.
+- Each stacked PR targets the branch below it, lists the whole stack, and says what the next PR must cover. Merge from the bottom; rebase the next branch on `main` after each merge.
+- **Evidence goes in the PR**: a number for every quantitative criterion (target, result, how measured), and screenshots or mockups for any UI or email change (take them with the `chrome-devtools` browser; attach them to the Linear ticket if you cannot upload to the PR).
 - **One-way tickets** add an ADR in `docs/decisions/` (context, decision, options not taken and why, consequences; one page). **Two-way tickets** stay behind a feature flag or an interface.
 - Feature flags (`SUBSCRIBE_OPEN`, `SENDING_ENABLED`) default to off. Only WEEK-45 turns them on.
 - A ticket's qualitative criteria need a person: list them in the PR for review instead of marking them done.
