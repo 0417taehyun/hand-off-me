@@ -1,0 +1,11 @@
+#!/bin/bash
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+gitleaks git --pre-commit --staged --redact --no-banner || {
+  echo "gitleaks found a secret in the staged changes. Remove it; do not commit it." >&2
+  exit 1
+}
+printf '%s\n' "$files" | grep -v '^backend/' | xargs npx --no-install prettier --check --ignore-unknown || exit 1
+python=$(printf '%s\n' "$files" | grep '^backend/.*\.py$' | sed 's|^backend/||')
+[ -z "$python" ] && exit 0
+printf '%s\n' "$python" | xargs uv run --directory backend ruff format --check || exit 1
