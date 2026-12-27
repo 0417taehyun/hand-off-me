@@ -87,13 +87,14 @@ Door means the cost of undoing the work. **One-way** tickets (architecture, sche
 |               | WEEK-31 | Railway: web, sender, Postgres, environment            | one-way | —                                  |
 |               | WEEK-32 | Email domain: SES, SPF, DKIM, DMARC, production access | one-way | —                                  |
 |               | WEEK-33 | Legal check: privacy notice, visitor hash, storage     | one-way | —                                  |
-| 2. Publish    | WEEK-34 | Local editor                                           | two-way | —                                  |
+| 2. Publish    | WEEK-46 | UI mockups: letter page, subscribe form, email         | two-way | —                                  |
+|               | WEEK-34 | Local editor                                           | two-way | —                                  |
 |               | WEEK-35 | Publish and republish                                  | two-way | 29, 30                             |
 |               | WEEK-36 | Admin GitHub login                                     | two-way | 29                                 |
-|               | WEEK-39 | Letter page, language redirect, CDN headers            | two-way | 35                                 |
+|               | WEEK-39 | Letter page, language redirect, CDN headers            | two-way | 35, 46                             |
 |               | WEEK-40 | Admin publish screen                                   | two-way | 35, 36                             |
-| 3. Send       | WEEK-37 | Subscribe, confirm, unsubscribe (`SUBSCRIBE_OPEN`)     | two-way | 29, 30                             |
-|               | WEEK-41 | Email body HTML                                        | two-way | 35                                 |
+| 3. Send       | WEEK-37 | Subscribe, confirm, unsubscribe (`SUBSCRIBE_OPEN`)     | two-way | 29, 30, 46                         |
+|               | WEEK-41 | Email body HTML                                        | two-way | 35, 46                             |
 |               | WEEK-42 | Sending and `sender.py` (`SENDING_ENABLED`)            | two-way | 32, 37, 41                         |
 | 4. Stats      | WEEK-38 | Short links and clicks                                 | two-way | 29, 30                             |
 |               | WEEK-43 | Reading log                                            | two-way | 39                                 |
