@@ -36,6 +36,13 @@ Run `npm run api:types` after changing any API model and commit the result.
 - Each stacked PR targets the branch below it and says its position and what the next PR covers. Merge from the bottom; rebase the next branch on `main` after each merge.
 - **Keep the PR body short**: the template's three lines of header, context, evidence, merge conditions. Evidence is a number for every quantitative criterion (target → result, how measured) and screenshots for any UI or email change (take them with the `chrome-devtools` browser; attach them to the Linear ticket if you cannot upload to the PR).
 - **No change list in the body. Right after opening the PR, leave inline review comments** (`gh api repos/{owner}/{repo}/pulls/{n}/comments`) on the few lines a reviewer must notice: a one-way choice, a rule that is not obvious from the code, a known risk or shortcut. One or two sentences each; skip lines that explain themselves.
+
+  ```sh
+  gh api repos/0417taehyun/hand-off-me/pulls/<n>/comments \
+    -f commit_id="$(git rev-parse HEAD)" -f path=<file> -F line=<line> -f side=RIGHT \
+    -f body='<why a reviewer should look here>'
+  ```
+
 - **One-way tickets** add an ADR in `docs/decisions/` (context, decision, options not taken and why, consequences; one page). **Two-way tickets** stay behind a feature flag or an interface.
 - Feature flags (`SUBSCRIBE_OPEN`, `SENDING_ENABLED`) default to off. Only WEEK-45 turns them on.
 - A ticket's qualitative criteria need a person: list them in the PR for review instead of marking them done.
